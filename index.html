@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My JJ 💖</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: "Poppins", system-ui, sans-serif;
+    background: radial-gradient(circle at top, #ffd1dc, #ff9abf);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 45px 35px;
+    border-radius: 25px;
+    width: 340px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,.2);
+    position: relative;
+  }
+
+  .emoji {
+    font-size: 70px;
+  }
+
+  h1 {
+    font-size: 24px;
+    margin: 15px 0 30px;
+  }
+
+  .buttons {
+    position: relative;
+    height: 140px;
+  }
+
+  #yesBtn {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #ff0055, #ff7ab3);
+    color: white;
+    font-size: 22px;
+    padding: 18px 48px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    animation: pulse 1.3s infinite;
+    box-shadow: 0 0 25px rgba(255,0,100,.6);
+    z-index: 5;
+  }
+
+  @keyframes pulse {
+    0% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.15); }
+    100% { transform: translateX(-50%) scale(1); }
+  }
+
+  #noBtn {
+    position: absolute;
+    background: #ddd;
+    border-radius: 30px;
+    padding: 12px 28px;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    animation: float 4s ease-in-out infinite alternate;
+  }
+
+  @keyframes float {
+    0%   { transform: translate(0,0); }
+    50%  { transform: translate(60px,-30px); }
+    100% { transform: translate(-60px,40px); }
+  }
+
+  .yay { display:none; }
+</style>
+</head>
+<body>
+
+<div class="card" id="mainCard">
+  <div class="emoji">🐱💗</div>
+  <h1>My JJ, will you be my Valentine?</h1>
+
+  <div class="buttons" id="box">
+    <button id="yesBtn">YES 💕</button>
+    <button id="noBtn">No</button>
+  </div>
+</div>
+
+<div class="card yay" id="yayCard">
+  <div class="emoji">🎉</div>
+  <h1>YAY!!!</h1>
+  <h2>You said YES 💖</h2>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const box = document.getElementById("box");
+  const yesBtn = document.getElementById("yesBtn");
+  const main = document.getElementById("mainCard");
+  const yay = document.getElementById("yayCard");
+
+  function escape() {
+    const rect = box.getBoundingClientRect();
+    const btn = noBtn.getBoundingClientRect();
+
+    let x = Math.random() * (rect.width - btn.width);
+    let y = Math.random() * (rect.height - btn.height);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  noBtn.addEventListener("mouseenter", escape);
+  noBtn.addEventListener("touchstart", escape);
+
+  yesBtn.addEventListener("click", () => {
+    main.style.display = "none";
+    yay.style.display = "block";
+    confetti({ particleCount: 180, spread: 80, origin:{y:.6} });
+  });
+</script>
+
+</body>
+</html>
